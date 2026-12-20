@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --color-blush-canvas: #fdf8fa;
+  --color-blush-surface: #ffffff;
+  --color-blush-soft: #faf0f4;
+  --color-blush-hover: #f5e5ec;
+  --color-blush-border: #eed8e2;
+  --color-blush-border-strong: #e3c2d1;
+  --color-rose-accent: #c95b7f;
+  --color-rose-accent-hover: #b2486b;
+  --color-rose-petal: #f4c7d6;
+  --color-berry-ink: #2d1b22;
+  --color-mauve-muted: #6f545f;
+  --color-mauve-subtle: #967885;
+  --color-sage-balance: #4e8a72;
+  --color-sage-soft: #edf5f1;
+  --color-apricot-energy: #cf7455;
+  --color-apricot-soft: #fbf1ed;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #fdf8fa;
+    color: #2d1b22;
+    scroll-behavior: smooth;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #c95b7f;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar for date strip and tables */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

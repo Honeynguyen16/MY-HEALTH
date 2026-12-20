@@ -1,0 +1,289 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private health tracker user profile and daily targets stored under /users/{userId}.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable Firebase Auth UID matching document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Friendly display name shown in greeting."
+        },
+        "dailyStepGoal": {
+          "type": "number",
+          "description": "Daily step goal between 1000 and 50000."
+        },
+        "dailyWaterGoalMl": {
+          "type": "number",
+          "description": "Daily water intake goal in ml between 500 and 10000."
+        },
+        "dailyCalorieGoal": {
+          "type": "number",
+          "description": "Daily calorie intake target between 800 and 6000 kcal."
+        },
+        "dailyWorkoutGoalMin": {
+          "type": "number",
+          "description": "Daily workout duration goal in minutes between 10 and 300."
+        },
+        "proteinGoalG": {
+          "type": "number",
+          "description": "Daily protein target in grams between 20 and 400."
+        },
+        "carbsGoalG": {
+          "type": "number",
+          "description": "Daily carbs target in grams between 20 and 700."
+        },
+        "fatGoalG": {
+          "type": "number",
+          "description": "Daily fat target in grams between 15 and 250."
+        },
+        "demoSeeded": {
+          "type": "boolean",
+          "description": "Sentinel flag ensuring one-time sample seeding."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "dailyStepGoal",
+        "dailyWaterGoalMl",
+        "dailyCalorieGoal",
+        "dailyWorkoutGoalMin",
+        "proteinGoalG",
+        "carbsGoalG",
+        "fatGoalG",
+        "demoSeeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Compact daily step count, hydration, and reflection note keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "steps": {
+          "type": "number",
+          "description": "Total steps logged for this day (0..200000)."
+        },
+        "waterMl": {
+          "type": "number",
+          "description": "Total water intake in milliliters (0..15000)."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "date", "steps", "waterMl", "note", "createdAt", "updatedAt"]
+    },
+    "WorkoutEntry": {
+      "title": "WorkoutEntry",
+      "description": "Individual exercise session logged by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["cardio", "yoga", "strength", "walking", "other"]
+        },
+        "durationMin": {
+          "type": "number",
+          "description": "Duration in minutes (1..480)."
+        },
+        "intensity": {
+          "type": "string",
+          "enum": ["light", "moderate", "high"]
+        },
+        "calories": {
+          "type": "number",
+          "description": "Estimated or manual calories burned (0..5000)."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "date",
+        "title",
+        "category",
+        "durationMin",
+        "intensity",
+        "calories",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealEntry": {
+      "title": "MealEntry",
+      "description": "Individual meal or snack entry with calories and macros.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "mealType": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner", "snack"]
+        },
+        "time": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "calories": {
+          "type": "number",
+          "description": "Calories in kcal (0..4000)."
+        },
+        "proteinG": {
+          "type": "number",
+          "description": "Protein in grams (0..300)."
+        },
+        "carbsG": {
+          "type": "number",
+          "description": "Carbohydrates in grams (0..500)."
+        },
+        "fatG": {
+          "type": "number",
+          "description": "Fat in grams (0..250)."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "date",
+        "name",
+        "mealType",
+        "time",
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile and daily health goals document owned exclusively by userId."
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": {
+        "$ref": "#/entities/DailyLog"
+      },
+      "description": "Daily step count, hydration intake, and short reflection keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": {
+        "$ref": "#/entities/WorkoutEntry"
+      },
+      "description": "Workout session records owned by userId."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": {
+        "$ref": "#/entities/MealEntry"
+      },
+      "description": "Meal and nutrition logs owned by userId."
+    }
+  }
+}

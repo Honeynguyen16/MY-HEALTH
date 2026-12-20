@@ -1,0 +1,8 @@
+{
+  "name": "Remix MY HEALTH- Theo dõi Sức khoẻ Hằng ngày",
+  "description": "Ứng dụng theo dõi bước chân, ghi lại bài tập, chế độ ăn uống và biểu đồ tiến độ sức khoẻ hằng ngày với giao diện hồng pastel dịu nhẹ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
